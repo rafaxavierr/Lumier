@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumier - Luxury Jewelry & Watches</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo Lumier">
+                <span>LUMIER</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" onclick="showSection('home'); return false;">JOIAS</a>
+                <a href="#" onclick="showSection('watches'); return false;">RELÓGIOS</a>
+                <a href="#" onclick="showSection('about'); return false;">SOBRE</a>
+                <a href="#" onclick="showSection('shop'); return false;">COMPRAS</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="search-btn" onclick="toggleSearch()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+                        <circle cx="8" cy="8" r="7"></circle>
+                        <path d="M13 13l4 4"></path>
+                    </svg>
+                </button>
+                <button class="cart-btn" onclick="showSection('cart')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+                        <path d="M2 2h2l2.5 12.5h10l2-10H6"></path>
+                        <circle cx="7" cy="17" r="1"></circle>
+                        <circle cx="15" cy="17" r="1"></circle>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="search-bar" id="searchBar" style="display: none;">
+            <input type="text" placeholder="Buscar produtos..." id="searchInput" onkeyup="searchProducts()">
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1>A arte do tempo e da luz</h1>
+                    <button class="cta-button" onclick="showSection('shop')">EXPLORAR COLEÇÃO</button>
+                </div>
+                <div class="hero-image">
+                    <img src="img/banner.png" alt="Relógio Premium">
+                </div>
+            </div>
+
+            <section class="highlights-section">
+                <h2>Destaques da Coleção</h2>
+                <div class="carousel-container">
+                    <button class="carousel-btn prev" onclick="scrollCarousel(-1)">‹</button>
+                    <div class="carousel" id="carousel">
+                        <div class="carousel-item" onclick="showProductDetail(1)">
+                            <img src="img/lumier1.png" alt="Relógio Baronoir">
+                            <h3>Relógio Baronoir</h3>
+                            <p class="price">R$ 211.000,00</p>
+                            <p class="price-usd">US$ 40.090</p>
+                        </div>
+                        <div class="carousel-item" onclick="showProductDetail(2)">
+                            <img src="img/lumier2.png" alt="Relógio Ballon Bleu">
+                            <h3>Relógio Ballon Bleu</h3>
+                            <p class="price">R$ 47.900,00</p>
+                            <p class="price-usd">US$ 9.102</p>
+                        </div>
+                        <div class="carousel-item" onclick="showProductDetail(3)">
+                            <img src="img/lumier3.png" alt="Relógio Santos Dumont">
+                            <h3>Relógio Santos Dumont</h3>
+                            <p class="price">R$ 41.400,00</p>
+                            <p class="price-usd">US$ 7.866</p>
+                        </div>
+                        <div class="carousel-item" onclick="showProductDetail(4)">
+                            <img src="img/lumier4.png" alt="Relógio Tank Must">
+                            <h3>Relógio Tank Must</h3>
+                            <p class="price">R$ 44.300,00</p>
+                            <p class="price-usd">US$ 8.417</p>
+                        </div>
+                        <div class="carousel-item" onclick="showProductDetail(5)">
+                            <img src="img/lumier5.png" alt="Relógio Tank Must Oval">
+                            <h3>Relógio Tank Must Oval</h3>
+                            <p class="price">R$ 120.400,00</p>
+                            <p class="price-usd">US$ 23.095</p>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next" onclick="scrollCarousel(1)">›</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- SHOP SECTION -->
+        <section id="shop" class="section">
+            <div class="shop-container">
+                <div class="shop-sidebar">
+                    <h3>FILTROS</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Cores</h4>
+                        <div class="color-filters">
+                            <label><input type="checkbox" onchange="applyFilters()"> Ouro</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Prata</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Rosé</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Anéis</h4>
+                        <div class="filter-items">
+                            <label><input type="checkbox" onchange="applyFilters()"> Solitário</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Meia Aliança</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Aliança</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Brincos</h4>
+                        <div class="filter-items">
+                            <label><input type="checkbox" onchange="applyFilters()"> Argola</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Gota</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Pérola</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group collapsible">
+                        <h4 onclick="toggleFilter(this)">Marca ▼</h4>
+                        <div class="filter-items" style="display: none;">
+                            <label><input type="checkbox" onchange="applyFilters()"> Cartier</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Tiffany</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Van Cleef</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group collapsible">
+                        <h4 onclick="toggleFilter(this)">Preço ▼</h4>
+                        <div class="filter-items" style="display: none;">
+                            <label><input type="checkbox" onchange="applyFilters()"> Até R$ 10.000</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> R$ 10.000 - R$ 50.000</label>
+                            <label><input type="checkbox" onchange="applyFilters()"> Acima de R$ 50.000</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shop-content">
+                    <div class="shop-header">
+                        <h2>Coleção de Joias</h2>
+                        <div class="filter-sort">
+                            <label>Filtrar por: 
+                                <select onchange="sortProducts(this.value)">
+                                    <option value="">Relevância</option>
+                                    <option value="price-asc">Menor Preço</option>
+                                    <option value="price-desc">Maior Preço</option>
+                                    <option value="name">Nome</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAIL SECTION -->
+        <section id="product-detail" class="section">
+            <div class="product-detail-container">
+                <button class="back-btn" onclick="showSection('shop')">← Voltar</button>
+                
+                <div class="product-detail-content">
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img id="mainImage" src="" alt="Produto">
+                        </div>
+                        <div class="thumbnail-images" id="thumbnails"></div>
+                    </div>
+
+                    <div class="product-info">
+                        <h1 id="productName"></h1>
+                        <p id="productDescription"></p>
+                        
+                        <div class="price-section">
+                            <p class="price-brl"><span id="productPriceBRL"></span></p>
+                            <p class="price-usd"><span id="productPriceUSD"></span></p>
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="btn-primary" onclick="addToCartFromDetail()">FAÇA SEU PEDIDO</button>
+                            <button class="btn-wishlist">♡</button>
+                        </div>
+
+                        <div class="product-details-tabs">
+                            <h3>Detalhes do Produto</h3>
+                            <p id="productDetails"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="suggestions-section">
+                    <h2>Mais Sugestões Para Você</h2>
+                    <div class="suggestions-grid" id="suggestionsGrid"></div>
+                </section>
+            </div>
+        </section>
+
+        <!-- WATCHES SECTION -->
+        <section id="watches" class="section">
+            <div class="shop-container">
+                <h2>Coleção de Relógios</h2>
+                <div class="products-grid" id="watchesGrid"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="about-hero">
+                <div class="about-hero-content">
+                    <span class="about-subtitle">Nossa Essência</span>
+                    <h1>A Arte do Tempo e da Luz</h1>
+                </div>
+            </div>
+            
+            <div class="about-container">
+                <div class="about-grid">
+                    <div class="about-text-block">
+                        <p class="about-full-text">O LUMIER nasce da união entre arte, tempo e brilho. Mais do que um e-commerce, somos uma experiência digital pensada para transformar a forma como você enxerga e adquire peças de luxo.</p>
+                        
+                        <p>Inspirado no surrealismo e na beleza dos detalhes, o LUMIER foi criado com o propósito de oferecer joias e relógios que vão além do valor material. Cada peça disponível em nossa plataforma é cuidadosamente selecionada para representar elegância, precisão e atemporalidade, como verdadeiras obras de arte.</p>
+                    </div>
+                    <div class="about-image-placeholder">
+                        <img src="img/logo.png" alt="Sobre a Lumier" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <div class="about-full-text">
+                    <p>Nosso catálogo reúne itens exclusivos que traduzem sofisticação e identidade, atendendo a um público que valoriza design refinado, qualidade e experiências únicas. Trabalhamos para proporcionar uma jornada de compra envolvente, intuitiva e visualmente encantadora, aproximando o ambiente digital da atmosfera de uma joalheria de alto padrão.</p>
+                    
+                    <p>Com atuação nacional e internacional, o LUMIER conecta você ao universo do luxo contemporâneo, onde cada detalhe é pensado para refletir requinte, confiança e exclusividade.</p>
+                    
+                    <div class="about-quote">
+                        <p>"Mais do que clientes, valorizamos pessoas que compartilham do nosso olhar sobre beleza e significado. Acreditamos que cada escolha carrega uma história, e queremos fazer parte desses momentos — sejam eles celebrações, conquistas ou simplesmente o desejo de eternizar algo especial."</p>
+                    </div>
+
+                    <p>No LUMIER, cada detalhe é pensado para que você se sinta único, próximo e conectado à essência da marca. Porque, no final, o verdadeiro luxo está naquilo que faz sentido para você.</p>
+                    
+                    <div class="about-signature">
+                        <p>LUMIER é mais do que uma marca — é a expressão do brilho que atravessa o tempo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CART SECTION -->
+        <section id="cart" class="section">
+            <div class="cart-container">
+                <h2>Carrinho de Compras</h2>
+                <button class="back-btn" onclick="showSection('home')">← Voltar</button>
+                
+                <div class="cart-content">
+                    <div class="cart-items" id="cartItems"></div>
+
+                    <div class="cart-summary">
+                        <h3>Resumo do Pedido</h3>
+                        
+                        <div class="shipping-section">
+                            <h4>Calcular Frete</h4>
+                            <input type="text" id="zipCode" placeholder="Digite seu CEP (8 dígitos)" maxlength="8">
+                            <button onclick="calculateShipping()">Calcular</button>
+                            <p id="shippingResult"></p>
+                        </div>
+
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Frete:</span>
+                                <span id="shippingCost">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Total em Dólar:</span>
+                                <span id="totalUSD">US$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-checkout" onclick="checkout()">FINALIZAR COMPRA</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" onclick="showSection('about'); return false;">Sobre a Lumier</a>
+                <span>|</span>
+                <a href="#">Contato</a>
+            </div>
+            <div class="footer-text">
+                Nos siga nas nossas redes sociais
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
